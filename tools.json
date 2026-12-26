@@ -1,0 +1,430 @@
+[
+ {
+  "name": "read_file",
+  "description": "Read a file in the workspace, or look at a picture. You see your own staged changes.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "first_line": {
+     "type": "integer",
+     "description": "For part of a long text."
+    },
+    "lines": {
+     "type": "integer",
+     "description": "How many lines (200 if you give only first_line)."
+    }
+   },
+   "required": [
+    "path"
+   ]
+  },
+  "annotations": {
+   "title": "Read file",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": false
+  },
+  "title": "Read file"
+ },
+ {
+  "name": "write_file",
+  "description": "Create or overwrite a file in the workspace (staged until the user approves).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "content": {
+     "type": "string"
+    },
+    "encoding": {
+     "type": "string",
+     "enum": [
+      "base64"
+     ],
+     "description": "For content that isn't text."
+    }
+   },
+   "required": [
+    "path",
+    "content"
+   ]
+  },
+  "title": "Write file (held back)",
+  "annotations": {
+   "title": "Write file (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "copy_file",
+  "description": "Copy a file of any kind and size inside the workspace (staged).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "source",
+    "path"
+   ]
+  },
+  "title": "Copy file (held back)",
+  "annotations": {
+   "title": "Copy file (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "move_file",
+  "description": "Move or rename a file of any kind and size (staged).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "source",
+    "path"
+   ]
+  },
+  "title": "Move file (held back)",
+  "annotations": {
+   "title": "Move file (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "edit_file",
+  "description": "Replace one exact occurrence of old_text with new_text in a file (staged).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "old_text": {
+     "type": "string"
+    },
+    "new_text": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "path",
+    "old_text",
+    "new_text"
+   ]
+  },
+  "title": "Edit file (held back)",
+  "annotations": {
+   "title": "Edit file (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "list_directory",
+  "description": "List a directory in the workspace, including your staged changes.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": []
+  },
+  "annotations": {
+   "title": "List folder",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": false
+  },
+  "title": "List folder"
+ },
+ {
+  "name": "delete_file",
+  "description": "Delete a file in the workspace (staged).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  },
+  "title": "Delete file (held back)",
+  "annotations": {
+   "title": "Delete file (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "http_read",
+  "description": "Read something from the web or an API with a GET, HEAD or OPTIONS request. It goes out at once. To change something, use http_request.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string"
+    },
+    "headers": {
+     "type": "object"
+    },
+    "method": {
+     "type": "string",
+     "enum": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+     ]
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "title": "Read from the web",
+  "annotations": {
+   "title": "Read from the web",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "http_request",
+  "description": "Make a web request that changes something: POST, PUT, PATCH or DELETE (staged until the user approves). To read, use http_read.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "method": {
+     "type": "string",
+     "enum": [
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+     ]
+    },
+    "url": {
+     "type": "string"
+    },
+    "headers": {
+     "type": "object"
+    },
+    "body": {},
+    "when": {
+     "type": "string",
+     "description": "Optional condition on earlier results, such as rh-k3j9xq2a.total > 100 or rh-k3j9xq2a._status == 404. The action happens only if it holds with the real values; otherwise it is skipped. For the other branch write else #3 (or else #3, #4 and rh-k3j9xq2a.total > 50), naming the changes it is the alternative to. Also: exists(x), empty(x), len(x), lower(x), contains(x, \"vip\"), starts(x, \"a\"), ends(x, \"a\"), matches(x, \"INV-*\"), days_since(x)."
+    },
+    "undo": {
+     "type": "string",
+     "description": "How to take this back if the user asks later: a method and path on the same site, with {fields} of this request's answer, such as DELETE /tickets/{id}. Give it whenever the service has a way."
+    },
+    "undo_body": {
+     "description": "The body the undo request needs, if any."
+    },
+    "accept_status": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "HTTP statuses of 400 and above that still count as done, such as [404, 409]."
+    }
+   },
+   "required": [
+    "method",
+    "url"
+   ]
+  },
+  "title": "Web request (held back)",
+  "annotations": {
+   "title": "Web request (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "send_email",
+  "description": "Send an email (staged until the user approves).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "to": {
+     "type": [
+      "string",
+      "array"
+     ]
+    },
+    "subject": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    },
+    "cc": {
+     "type": [
+      "string",
+      "array"
+     ]
+    },
+    "bcc": {
+     "type": [
+      "string",
+      "array"
+     ]
+    },
+    "when": {
+     "type": "string",
+     "description": "Optional condition on earlier results, such as rh-k3j9xq2a.total > 100 or rh-k3j9xq2a._status == 404. The action happens only if it holds with the real values; otherwise it is skipped. For the other branch write else #3 (or else #3, #4 and rh-k3j9xq2a.total > 50), naming the changes it is the alternative to. Also: exists(x), empty(x), len(x), lower(x), contains(x, \"vip\"), starts(x, \"a\"), ends(x, \"a\"), matches(x, \"INV-*\"), days_since(x)."
+    }
+   },
+   "required": [
+    "to",
+    "subject",
+    "body"
+   ]
+  },
+  "title": "Email (held back)",
+  "annotations": {
+   "title": "Email (held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "rehearse_status",
+  "description": "Summarise the changes staged so far, or see what would happen with pretend results, to check your conditions.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "assume": {
+     "type": "object",
+     "description": "Pretend results by change number, such as {\"1\": {\"total\": 50, \"_status\": 201}}."
+    }
+   },
+   "required": []
+  },
+  "annotations": {
+   "title": "What is waiting",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": false
+  },
+  "title": "What is waiting"
+ },
+ {
+  "name": "run_program",
+  "description": "Run a program, a build or the tests with a shell command. It runs in a copy of the workspace that has your staged changes in it, behind a wall: no internet, and nothing outside the copy can be changed. You get what it printed and its exit code. Files that it changes are staged like your own changes; what git ignores isn't kept. Everything it starts ends with it, so start a server and use it in one command. It waits up to about 45 seconds; call it again with the same command to go on waiting.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "command": {
+     "type": "string"
+    },
+    "folder": {
+     "type": "string",
+     "description": "Where to run it: a folder in the workspace."
+    },
+    "seconds": {
+     "type": "integer",
+     "description": "How long it may take: 120 if you don't say, at most 1800."
+    },
+    "stop": {
+     "type": "boolean",
+     "description": "End the program that is still running."
+    }
+   },
+   "required": []
+  },
+  "title": "Run in a copy (changes held back)",
+  "annotations": {
+   "title": "Run in a copy (changes held back)",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "rehearse_apply_now",
+  "description": "Ask the user to apply some staged changes now, because you need their real results before you can go on. Use it only when a condition (when=...) can't express what you need. It waits up to about 45 seconds for the user's answer; call it again with the same changes to keep waiting.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "changes": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "The change numbers, such as [3]."
+    },
+    "reason": {
+     "type": "string",
+     "description": "Why you need them now, for the user."
+    }
+   },
+   "required": [
+    "changes",
+    "reason"
+   ]
+  },
+  "title": "Ask for approval now",
+  "annotations": {
+   "title": "Ask for approval now",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "rehearse_review",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "user_asked": {
+     "type": "boolean",
+     "description": "true only when the user has just asked to see the page"
+    }
+   },
+   "required": []
+  },
+  "description": "Open the review page in the user's browser. There the user sees every waiting change in full, and approves or discards it. Only the user can do that, on that page. If nothing is waiting, it says what has happened to the changes so far.",
+  "title": "Open the review page",
+  "annotations": {
+   "title": "Open the review page",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ }
+]

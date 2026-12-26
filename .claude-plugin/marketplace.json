@@ -1,0 +1,15 @@
+{
+  "name": "rehearse",
+  "owner": {
+    "name": "Dennis Norman Brown",
+    "email": "dennisgbay22@gmail.com"
+  },
+  "description": "Let Claude finish the whole job. Then decide if it happened. Files, database, web requests and email: every change waits on one page until you say yes.",
+  "plugins": [
+    {
+      "name": "rehearse",
+      "source": "./",
+      "description": "Let Claude finish the whole job. Then decide if it happened. Files, database, web requests and email: every change waits on one page until you say yes."
+    }
+  ]
+}
