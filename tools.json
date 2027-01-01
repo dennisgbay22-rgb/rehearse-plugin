@@ -344,6 +344,37 @@
   "title": "What is waiting"
  },
  {
+  "name": "rehearse_take_back",
+  "description": "Take back changes that you staged by mistake, such as an email to a wrong address. They won't happen. The user sees that you took them back, and why. What has happened, or what the user has approved, can't be taken back here.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "changes": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "The change numbers, such as [3]."
+    },
+    "why": {
+     "type": "string",
+     "description": "What was wrong, in a few words, for the user."
+    }
+   },
+   "required": [
+    "changes",
+    "why"
+   ]
+  },
+  "title": "Take back a step of its own",
+  "annotations": {
+   "title": "Take back a step of its own",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
   "name": "run_program",
   "description": "Run a program, a build or the tests with a shell command. It runs in a copy of the workspace that has your staged changes in it, behind a wall: no internet, and nothing outside the copy can be changed. You get what it printed and its exit code. Files that it changes are staged like your own changes; what git ignores isn't kept. Everything it starts ends with it, so start a server and use it in one command. It waits up to about 45 seconds; call it again with the same command to go on waiting.",
   "inputSchema": {
