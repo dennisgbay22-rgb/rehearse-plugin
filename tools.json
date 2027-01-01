@@ -418,7 +418,7 @@
    },
    "required": []
   },
-  "description": "Open the review page in the user's browser. There the user sees every waiting change in full, and approves or discards it. Only the user can do that, on that page. If nothing is waiting, it says what has happened to the changes so far.",
+  "description": "Open the review page in the user's browser. There the user sees every waiting change in full, and approves or discards it. Only the user can do that, on that page. If nothing is waiting, it says what has happened to the changes so far, and opens the page only if the user asked for it.",
   "title": "Open the review page",
   "annotations": {
    "title": "Open the review page",
