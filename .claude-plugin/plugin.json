@@ -1,7 +1,7 @@
 {
   "name": "rehearse",
   "displayName": "Rehearse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Let Claude finish the whole job. Then decide if it happened. Files, database, web requests and email: every change waits on one page until you say yes.",
   "author": {
     "name": "Dennis Norman Brown",
